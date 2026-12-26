@@ -1,0 +1,13 @@
+# Prefer make_unique for exclusive ownership and use a value or container when possible.
+inv_id: STARTER-CPP-001
+title: "Review owning raw allocations"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(cpp|cc|cxx|hpp|hxx)$"
+forbids:
+  - diff_matches: "=\\s*new\\s+[A-Za-z_]"

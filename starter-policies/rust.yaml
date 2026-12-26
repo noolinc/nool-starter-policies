@@ -1,0 +1,15 @@
+# Return or propagate a Result and add context where failure can occur.
+inv_id: STARTER-RUST-001
+title: "Review unwrap calls outside conventional test paths"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.rs$"
+    - not:
+        semantic_path_matches: "(?i)(^|/)(tests?|fixtures?|testdata|utests|uitests)/|Tests?\\.swift$|_test\\.rs$"
+forbids:
+  - diff_matches: "\\.unwrap\\s*\\(\\s*\\)"

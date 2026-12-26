@@ -1,0 +1,13 @@
+# Use fgets with the destination size and handle EOF.
+inv_id: STARTER-C-001
+title: "Review calls to gets"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(c|h)$"
+forbids:
+  - diff_matches: "\\bgets\\s*\\("

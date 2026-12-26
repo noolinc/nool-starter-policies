@@ -1,0 +1,13 @@
+# Use typed data inputs or a named function selected from a fixed mapping.
+inv_id: STARTER-R-001
+title: "Review parsed expressions passed to eval"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.[rR]$"
+forbids:
+  - diff_matches: "\\beval\\s*\\(\\s*parse\\s*\\("

@@ -1,0 +1,13 @@
+# Use escaped interpolation for text. For intentional markup, sanitize at the trust boundary.
+inv_id: STARTER-SVELTE-001
+title: "Review raw HTML rendering"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.svelte$"
+forbids:
+  - diff_matches: "\\{\\s*@html\\s"

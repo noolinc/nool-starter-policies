@@ -1,0 +1,13 @@
+# Use a safe call or requireNotNull with a message describing the violated contract.
+inv_id: STARTER-KOTLIN-001
+title: "Review non-null assertions"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(kt|kts)$"
+forbids:
+  - diff_matches: "[A-Za-z0-9_)\\]]!!"

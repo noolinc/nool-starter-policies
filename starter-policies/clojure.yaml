@@ -1,0 +1,13 @@
+# Use clojure.edn/read-string for EDN data and validate the shape.
+inv_id: STARTER-CLOJURE-001
+title: "Review read-string on text inputs"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(clj|cljs|cljc)$"
+forbids:
+  - diff_matches: "\\(\\s*(clojure\\.core/)?read-string\\s"

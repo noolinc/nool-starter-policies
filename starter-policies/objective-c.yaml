@@ -1,0 +1,13 @@
+# Use NSURLSession and handle completion asynchronously.
+inv_id: STARTER-OBJECTIVE-C-001
+title: "Review synchronous URL loading"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(m|mm)$"
+forbids:
+  - diff_matches: "\\bsendSynchronousRequest\\s*:"

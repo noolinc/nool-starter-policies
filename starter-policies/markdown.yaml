@@ -1,0 +1,13 @@
+# Replace the placeholder with a valid destination or remove the link.
+inv_id: STARTER-MARKDOWN-001
+title: "Review unfinished links"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.md$"
+forbids:
+  - diff_matches: "\\]\\(\\s*#\\s*\\)"

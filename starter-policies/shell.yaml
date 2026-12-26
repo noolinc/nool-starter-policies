@@ -1,0 +1,13 @@
+# Call the command directly with properly quoted arguments or use an array in Bash.
+inv_id: STARTER-SHELL-001
+title: "Review eval in scripts"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(sh|bash|zsh)$"
+forbids:
+  - diff_matches: "(^|[;[:space:]])eval[[:space:]]"

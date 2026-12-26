@@ -1,0 +1,13 @@
+# Use JSON.parse for JSON data or dispatch through a fixed map of permitted handlers.
+inv_id: STARTER-JAVASCRIPT-001
+title: "Review eval calls"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(js|jsx|mjs|cjs)$"
+forbids:
+  - diff_matches: "\\beval\\s*\\("

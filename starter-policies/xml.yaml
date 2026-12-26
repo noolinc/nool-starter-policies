@@ -1,0 +1,13 @@
+# Prefer a local schema and disable external entity resolution in the consuming parser.
+inv_id: STARTER-XML-001
+title: "Review external DTD references"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(xml|xsd|xsl)$"
+forbids:
+  - diff_matches: "<!DOCTYPE\\s+[^>\\[]*\\b(SYSTEM|PUBLIC)\\s+[\"']"

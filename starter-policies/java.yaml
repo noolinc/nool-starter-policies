@@ -1,0 +1,13 @@
+# Prefer an explicit data format with schema validation at external boundaries.
+inv_id: STARTER-JAVA-001
+title: "Review native object deserialization"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.java$"
+forbids:
+  - diff_matches: "\\bnew\\s+(java\\.io\\.)?ObjectInputStream\\s*\\("

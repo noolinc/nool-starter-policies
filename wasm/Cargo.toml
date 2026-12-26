@@ -1,0 +1,23 @@
+[package]
+name = "nool-starter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nool-aram-policy-sdk = { path = "sdk/nool-aram-policy-sdk" }
+nool-policy-abi = { path = "sdk/nool-policy-abi" }
+regex-lite = "0.1"
+
+[build-dependencies]
+regex-lite = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

@@ -1,0 +1,13 @@
+# Use an explicit allowlist or keep external identifiers as strings.
+inv_id: STARTER-ELIXIR-001
+title: "Review runtime atom creation"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(ex|exs)$"
+forbids:
+  - diff_matches: "\\bString\\.to_atom\\s*\\("

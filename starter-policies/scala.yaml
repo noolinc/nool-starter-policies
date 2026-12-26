@@ -1,0 +1,13 @@
+# Compose the Future or use a bounded timeout at a justified synchronous boundary.
+inv_id: STARTER-SCALA-001
+title: "Review unbounded blocking waits"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(scala|sc)$"
+forbids:
+  - diff_matches: "\\bAwait\\.(result|ready)\\s*\\([^\\n]*\\bDuration\\.Inf\\b"

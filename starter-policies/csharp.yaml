@@ -1,0 +1,13 @@
+# Await the task at an async boundary to avoid blocking the caller.
+inv_id: STARTER-CSHARP-001
+title: "Review synchronous Task waits"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.cs$"
+forbids:
+  - diff_matches: "\\.GetAwaiter\\(\\)\\.GetResult\\(\\)"

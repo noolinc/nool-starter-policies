@@ -1,0 +1,13 @@
+# Use a typed model or validate Object? values at the boundary.
+inv_id: STARTER-DART-001
+title: "Review public API use of dynamic containers"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.dart$"
+forbids:
+  - diff_matches: "\\bMap\\s*<\\s*String\\s*,\\s*dynamic\\s*>"

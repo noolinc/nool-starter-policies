@@ -1,0 +1,13 @@
+# Parse configuration as data and dispatch only to registered functions.
+inv_id: STARTER-LUA-001
+title: "Review dynamic code loading"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.lua$"
+forbids:
+  - diff_matches: "\\b(load|loadstring|loadfile|dofile)\\s*\\("

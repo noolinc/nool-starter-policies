@@ -1,0 +1,13 @@
+# Use JSON.parse and validate the result for external data.
+inv_id: STARTER-RUBY-001
+title: "Review native object deserialization"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.rb$"
+forbids:
+  - diff_matches: "\\bMarshal\\.(load|restore)\\s*\\("

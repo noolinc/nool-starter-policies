@@ -1,0 +1,13 @@
+# Enable verification and configure the intended trust roots when needed.
+inv_id: STARTER-TOML-001
+title: "Review explicitly disabled certificate verification"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.toml$"
+forbids:
+  - diff_matches: "(?im)^\\s*(ssl_verify|verify_ssl|verify_tls)\\s*=\\s*false\\b"

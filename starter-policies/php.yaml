@@ -1,0 +1,13 @@
+# Use JSON with schema validation for data crossing a trust boundary.
+inv_id: STARTER-PHP-001
+title: "Review unsafe deserialization calls"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.php$"
+forbids:
+  - diff_matches: "\\bunserialize\\s*\\("

@@ -1,0 +1,13 @@
+# Pass an argument list to subprocess and leave shell execution disabled.
+inv_id: STARTER-PYTHON-001
+title: "Review subprocess shell execution"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(py|pyw)$"
+forbids:
+  - diff_matches: "\\bshell\\s*=\\s*True\\b"

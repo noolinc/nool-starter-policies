@@ -1,0 +1,13 @@
+# Declare the least-privilege permissions needed by the workflow or job.
+inv_id: STARTER-YAML-001
+title: "Review write-all GitHub Actions permissions"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "^\\.github/workflows/[^/]+\\.(yaml|yml)$"
+forbids:
+  - diff_matches: "(?m)^\\s*permissions\\s*:\\s*[\"']?write-all\\b"

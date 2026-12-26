@@ -1,0 +1,13 @@
+# Fix the type or use a narrow @ts-expect-error with a reason when a suppression is warranted.
+inv_id: STARTER-TYPESCRIPT-001
+title: "Review unconditional type-check suppression"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(ts|tsx)$"
+forbids:
+  - diff_matches: "//\\s*@ts-(ignore|nocheck)\\b"

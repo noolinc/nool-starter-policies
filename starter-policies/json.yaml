@@ -1,0 +1,13 @@
+# Use explicit trusted origins where browser access should be restricted.
+inv_id: STARTER-JSON-001
+title: "Review wildcard CORS configuration"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.json$"
+forbids:
+  - diff_matches: "(?i)\"access-control-allow-origin\"\\s*:\\s*\"\\*\""

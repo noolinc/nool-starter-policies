@@ -1,0 +1,13 @@
+# Invoke the intended command with separate arguments or use a fixed dispatch table.
+inv_id: STARTER-POWERSHELL-001
+title: "Review string evaluation"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(ps1|psm1)$"
+forbids:
+  - diff_matches: "(?i)\\b(Invoke-Expression|iex)\\s+"

@@ -1,0 +1,13 @@
+# Provide a visible :focus-visible style when suppressing the default outline.
+inv_id: STARTER-CSS-001
+title: "Preserve visible keyboard focus"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.css$"
+forbids:
+  - diff_matches: "\\boutline\\s*:\\s*(none|0)\\s*(!important\\s*)?[;}]"

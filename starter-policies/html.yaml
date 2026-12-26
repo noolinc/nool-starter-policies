@@ -1,0 +1,13 @@
+# Attach event listeners in JavaScript so the page can use a strict Content Security Policy.
+inv_id: STARTER-HTML-001
+title: "Review inline event handlers"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(html|htm)$"
+forbids:
+  - diff_matches: "(?i)<[a-z][^>\\n]*\\s+on(click|error|load|submit|keydown)\\s*="

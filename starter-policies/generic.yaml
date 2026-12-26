@@ -1,0 +1,14 @@
+# Commit a documented .env.example with placeholders and keep runtime values in a secret store.
+inv_id: STARTER-GENERIC-001
+title: "Keep local environment files out of source control"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: blocking
+when:
+  all_of:
+    - not:
+        mutation_kind_is: delete
+forbids:
+  - semantic_path_matches: "(^|/)\\.env(\\.(local|dev|development|test|staging|prod|production)(\\.local)?)?$"

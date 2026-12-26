@@ -1,0 +1,13 @@
+# Use a fixed lookup table for identifiers from outside the application.
+inv_id: STARTER-ERLANG-001
+title: "Review runtime atom creation"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.(erl|hrl)$"
+forbids:
+  - diff_matches: "\\b(list_to_atom|binary_to_atom)\\s*\\("

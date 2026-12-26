@@ -1,0 +1,13 @@
+# Use the system trust store or supply the expected CA through RootCAs.
+inv_id: STARTER-GO-001
+title: "Review disabled TLS certificate verification"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.go$"
+forbids:
+  - diff_matches: "\\bInsecureSkipVerify\\s*:\\s*true\\b"

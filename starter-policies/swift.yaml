@@ -1,0 +1,15 @@
+# Propagate errors with try or recover in a do/catch block.
+inv_id: STARTER-SWIFT-001
+title: "Review forced try outside conventional test paths"
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: "\\.swift$"
+    - not:
+        semantic_path_matches: "(?i)(^|/)(tests?|fixtures?|testdata|utests|uitests)/|Tests?\\.swift$|_test\\.rs$"
+forbids:
+  - diff_matches: "\\btry!\\s"
