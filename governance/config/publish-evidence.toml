@@ -1,0 +1,11 @@
+# Merge into existing tables. Supply your trusted checker and reviewer public keys.
+[attestation]
+enforce = "warn"
+checker_keys = []
+reviewer_keys = []
+
+[attestation.obligations]
+"src/auth/**" = ["unit-tests", "human-approval"]
+"services/*/src/auth/**" = ["unit-tests", "human-approval"]
+"db/migrations/**" = ["migration-dry-run", "human-approval"]
+".github/workflows/**" = ["human-approval"]

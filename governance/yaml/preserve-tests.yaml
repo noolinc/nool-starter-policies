@@ -1,0 +1,14 @@
+# Adopt after checking these patterns against your test paths. Edit or replace tests in place,
+# or review a policy exception before retiring obsolete coverage.
+inv_id: CHANGE-TESTS-001
+title: Review deletion of a test file
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: '(?i)(^|/)(tests?|__tests__)/|(^|/)test_[^/]+\.py$|_test\.go$|\.(test|spec)\.[cm]?[jt]sx?$|Tests?\.(swift|java|kt|cs)$'
+forbids:
+  - mutation_kind_is: delete

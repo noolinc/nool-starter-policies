@@ -1,0 +1,15 @@
+# Merge into existing tables. Review discovered entities and links before enabling.
+[invariants]
+rules = ["public_entity_requires_docs", "exported_function_requires_tests"]
+
+[invariants.rule_definitions.public_entity_requires_docs]
+description = "Public entities should carry linked documentation."
+when_pattern = "has_metadata('is_public')"
+then_requirement = "has_link('documentation')"
+severity = "warning"
+
+[invariants.rule_definitions.exported_function_requires_tests]
+description = "Exported functions should have tests."
+when_pattern = "has_metadata('exported')"
+then_requirement = "has_tests"
+severity = "warning"

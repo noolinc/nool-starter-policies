@@ -1,0 +1,14 @@
+# Set this prefix to the directory holding applied SQL migrations.
+# Retain the migration history needed to bootstrap and audit a database.
+inv_id: CHANGE-DB-001
+title: Review deletion of an applied SQL migration
+scope:
+  type: global
+kind: structural
+severity: high
+mode: warning
+when:
+  all_of:
+    - semantic_path_matches: '^db/migrations/[^/]+\.sql$'
+forbids:
+  - mutation_kind_is: delete

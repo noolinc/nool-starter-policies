@@ -1,0 +1,17 @@
+[package]
+name = "nool-change-governance"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nool-aram-policy-sdk = { path = "sdk/nool-aram-policy-sdk" }
+nool-policy-abi = { path = "sdk/nool-policy-abi" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

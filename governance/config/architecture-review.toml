@@ -1,0 +1,19 @@
+# Merge into existing tables and grant the roles to the responsible reviewers.
+[steer]
+enabled = true
+
+[[steer.points]]
+point = "pre-push"
+role = "ciso"
+
+[[steer.points.triggers]]
+signal = "sensitive_path"
+paths = ["src/auth/**", "services/*/src/auth/**", "infra/production/**"]
+
+[[steer.points]]
+point = "pre-solidify"
+role = "architect"
+
+[[steer.points.triggers]]
+signal = "coupling_slope_gt"
+value = 0.3

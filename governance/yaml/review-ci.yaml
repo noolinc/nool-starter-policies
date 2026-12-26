@@ -1,0 +1,10 @@
+# Submit changes to CI workflow definitions and product source in separate proposals.
+inv_id: CHANGE-CI-001
+title: Review changes to CI workflow definitions
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+forbids:
+  - semantic_path_matches: '^\.github/workflows/[^/]+\.ya?ml$'
