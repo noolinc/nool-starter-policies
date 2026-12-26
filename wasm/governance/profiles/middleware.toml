@@ -1,0 +1,9 @@
+# Paths are relative to the project root. A trailing slash selects a directory.
+# Rebuild the WASM component after editing this profile.
+
+[[rules]]
+id = "CHANGE-MIDDLEWARE-001"
+code = 7106
+trigger = { paths = ["middleware/policies/"] }
+require = [{ paths = ["tests/integration/middleware/"] }]
+message = "Include an integration test covering the affected middleware failure or rejection path."

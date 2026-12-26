@@ -64,7 +64,50 @@ nool admin plugin install "$wasm_dir/nool_change_governance.wasm" --policy --ver
 | SQL under `db/migrations/` | Include a Markdown runbook under `docs/runbooks/migrations/`. |
 | Deletion under `api/contracts/` | Update `CHANGELOG.md` or include a Markdown fragment under `changes/`. |
 
-A companion file must be added or updated in the same knot. The bundle checks that the companion file exists in the change. Use review or evidence obligations to assess its quality. To adapt the paths, edit [the Rust policy](../wasm/governance/src/lib.rs) and run `bash wasm/build.sh --governance` from the pack checkout. The build needs the Nool SDK and the `wasm32-unknown-unknown` Rust target.
+A companion file must be added or updated in the same knot. The bundle checks that the companion file exists in the change. Use review or evidence obligations to assess its quality.
+
+### Configure the WASM bundle with TOML
+
+Copy the profile closest to the check you want to pilot. Each profile is self-contained.
+
+| Profile | Enabled checks |
+| --- | --- |
+| [UI](../wasm/governance/profiles/ui.toml) | Shared tokens need a visual test or baseline update. |
+| [Backend](../wasm/governance/profiles/backend.toml) | SQL migrations need a runbook. |
+| [Middleware](../wasm/governance/profiles/middleware.toml) | Middleware policy changes need an integration test. |
+| [Full stack](../wasm/governance/profiles/full-stack.toml) | API contract changes need tests and docs. Removals also need release notes. |
+| [Common](../wasm/governance/profiles/common.toml) | Workflow and product source changes land separately. |
+| [Default](../wasm/governance/profiles/default.toml) | All six checks, as shipped in the prebuilt component. |
+
+From a checkout of this pack, copy a profile and edit its paths to fit your project:
+
+```sh
+cp wasm/governance/profiles/backend.toml ./my-governance.toml
+rustup target add wasm32-unknown-unknown
+wasm_dir=$(mktemp -d)
+bash wasm/build.sh --governance --config ./my-governance.toml \
+  "$wasm_dir/nool_change_governance.wasm"
+```
+
+From your project repository, install the resulting component with an authorized editor:
+
+```sh
+nool admin plugin install "$wasm_dir/nool_change_governance.wasm" \
+  --policy --version 0.1.0 --no-land
+nool policy test
+nool admin plugin pin
+```
+
+The build embeds the TOML in the component. To change it, rebuild and install the new artifact under the same filename. Keep the profile under version control so reviewers can see the configuration behind the component. The build needs the Nool SDK, as described in the [root README](../README.md#wasm-bundles).
+
+Each `[[rules]]` block enables one check. Remove a block to omit that check or copy blocks from other profiles to combine them. Each needs a unique `id` and numeric `code`. The build rejects unknown keys and invalid paths.
+
+- `trigger` scopes when the check runs. `require` lists companion groups that must each have an added or updated file in the same knot. `forbid` lists groups that must stay out of that knot.
+- Within one group, any listed path can satisfy the selector. Use a project-relative filename for an exact match or a directory with a trailing slash for all its descendants. Add `suffix = ".md"` to narrow either match.
+- Set `change = "delete"` or `change = "add-or-update"` on a trigger or forbidden selector to restrict it to that kind of change. The default is `"any"`. Required companions must always be added or updated.
+- `message` tells the contributor what to do. The denial also lists the configured paths for missing or conflicting files.
+
+Start in a disposable checkout and try a proposal that should fail and one with the required companion files. For example, the backend profile should reject a migration on its own and accept it with a runbook. Signed dry-run evidence is a separate publication obligation described below.
 
 ## Require evidence and review
 

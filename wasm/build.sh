@@ -8,6 +8,15 @@ if [[ ${1:-} == --governance ]]; then
     crate_dir="$source_dir/governance"
     artifact=nool_change_governance
     shift
+    profile="$crate_dir/profiles/default.toml"
+    if [[ ${1:-} == --config ]]; then
+        if [[ $# -lt 2 || ! -f $2 ]]; then
+            echo "Usage: bash wasm/build.sh --governance --config <profile.toml> [output.wasm]" >&2
+            exit 2
+        fi
+        profile=$2
+        shift 2
+    fi
 fi
 output_file=${1:-"$crate_dir/$artifact.wasm"}
 sdk_dir=${NOOL_SDK_DIR:-"$HOME/.nool/sdk"}
@@ -22,7 +31,12 @@ mkdir "$build_dir/wasm"
 cp "$crate_dir/Cargo.toml" "$build_dir/wasm/"
 if [[ -f "$crate_dir/build.rs" ]]; then
     cp "$crate_dir/build.rs" "$build_dir/wasm/"
-    cp -R "$source_dir/../starter-policies" "$build_dir/starter-policies"
+    if [[ $artifact == nool_change_governance ]]; then
+        cp "$profile" "$build_dir/wasm/policy.toml"
+        cp "$crate_dir/profiles/default.toml" "$build_dir/wasm/default.toml"
+    else
+        cp -R "$source_dir/../starter-policies" "$build_dir/starter-policies"
+    fi
 fi
 if [[ -f "$crate_dir/Cargo.lock" ]]; then
     cp "$crate_dir/Cargo.lock" "$build_dir/wasm/"

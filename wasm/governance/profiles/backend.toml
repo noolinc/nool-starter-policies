@@ -1,0 +1,9 @@
+# Paths are relative to the project root. A trailing slash selects a directory.
+# Rebuild the WASM component after editing this profile.
+
+[[rules]]
+id = "CHANGE-DB-002"
+code = 7103
+trigger = { paths = ["db/migrations/"], suffix = ".sql" }
+require = [{ paths = ["docs/runbooks/migrations/"], suffix = ".md" }]
+message = "Include a migration runbook with rollout order, verification, and rollback or forward recovery."

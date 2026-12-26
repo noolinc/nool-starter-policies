@@ -1,0 +1,19 @@
+# Paths are relative to the project root. A trailing slash selects a directory.
+# Rebuild the WASM component after editing this profile.
+
+[[rules]]
+id = "CHANGE-API-001"
+code = 7102
+trigger = { paths = ["api/contracts/"] }
+require = [
+    { paths = ["tests/contract/"] },
+    { paths = ["docs/api/"], suffix = ".md" },
+]
+message = "Include a contract test and an API documentation update in the same knot as the contract change."
+
+[[rules]]
+id = "CHANGE-RELEASE-001"
+code = 7104
+trigger = { paths = ["api/contracts/"], change = "delete" }
+require = [{ paths = ["CHANGELOG.md", "changes/"], suffix = ".md" }]
+message = "Include release notes when removing a public API contract. Describe the affected consumers and upgrade steps."

@@ -114,7 +114,7 @@ The catalog covers all named adapters reported by Nool 8.1.1 and the generic fal
 
 ## WASM bundles
 
-- [Change governance WASM](wasm/governance/nool_change_governance.wasm) applies six change-level checks in one policy slot. [Review the paths and install it.](governance/README.md#install-the-change-governance-wasm)
+- [Change governance WASM](wasm/governance/nool_change_governance.wasm) applies six change-level checks in one policy slot. [Install the prebuilt bundle](governance/README.md#install-the-change-governance-wasm) or [build one from a team TOML profile](governance/README.md#configure-the-wasm-bundle-with-toml).
 - [Language starter WASM](wasm/nool_starter.wasm) bundles all 32 catalog rules into one slot. Use it in place of overlapping YAML rules.
 
 <details>
@@ -164,3 +164,7 @@ Run the landing command printed by `registry add` to record the rules and lock. 
 In CI, fetch the base branch and run `nool check --base origin/main` to judge changes against the rules already landed there. The language rules look for paths and text patterns and can flag existing text in a touched file. Review their warnings alongside your compiler, tests, and scanners before switching a rule to blocking.
 
 Verified with Nool 8.1.1. The YAML catalog and both language WASM build modes passed 100 fixtures each. All six change governance checks refused incomplete proposals and accepted the corresponding complete proposals.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a policy or test a change. The project's own code, policies, and documentation are licensed under [Apache License 2.0](LICENSE). The Nool SDK and third-party dependencies retain their respective license terms.

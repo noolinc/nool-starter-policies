@@ -1,0 +1,9 @@
+# Paths are relative to the project root. A trailing slash selects a directory.
+# Rebuild the WASM component after editing this profile.
+
+[[rules]]
+id = "CHANGE-UI-001"
+code = 7105
+trigger = { paths = ["ui/tokens/"] }
+require = [{ paths = ["tests/visual/"] }]
+message = "Include a visual test or baseline manifest update with changes to shared UI tokens."

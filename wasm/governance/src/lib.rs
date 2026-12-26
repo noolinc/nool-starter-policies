@@ -7,119 +7,131 @@ struct ChangeGovernance;
 
 policy!(ChangeGovernance);
 
+const RULES: &[Rule] = include!(concat!(env!("OUT_DIR"), "/rules.rs"));
+
 impl Policy for ChangeGovernance {
     fn name() -> &'static str {
         "nool_change_governance"
     }
 
     fn evaluate(ctx: &PolicyContext) -> PolicyResult {
-        let mut change = Change::default();
-        change.collect(&ctx.knot.transform.payload);
-        if !change.has_files {
-            return PolicyResult::allow();
-        }
-
-        check(&change).map_or_else(PolicyResult::allow, |(code, message)| {
-            PolicyResult::deny(code, message)
-        })
-    }
-}
-
-#[derive(Default)]
-struct Change {
-    has_files: bool,
-    ci: bool,
-    product: bool,
-    contract: bool,
-    contract_test: bool,
-    api_docs: bool,
-    migration: bool,
-    migration_runbook: bool,
-    changelog: bool,
-    retires_api: bool,
-    ui_tokens: bool,
-    visual_test: bool,
-    middleware: bool,
-    middleware_test: bool,
-}
-
-impl Change {
-    fn collect(&mut self, payload: &KnotPayload<'_>) {
-        match payload {
-            KnotPayload::Mutation {
-                kind,
-                semantic_path,
-                ..
-            } => self.record(kind, semantic_path),
-            KnotPayload::Synthesis(proposals) => {
-                for proposal in proposals {
-                    self.collect(&proposal.payload);
-                }
+        let mut changes = Vec::new();
+        collect(&ctx.knot.transform.payload, &mut changes);
+        for rule in RULES {
+            if rule.violates(&changes) {
+                return PolicyResult::deny(rule.code, rule.message(&changes));
             }
-            _ => {}
         }
-    }
-
-    fn record(&mut self, kind: &str, path: &str) {
-        self.has_files = true;
-        self.ci |= path.starts_with(".github/workflows/");
-        self.product |= path.starts_with("src/") || path.starts_with("services/");
-        self.contract |= path.starts_with("api/contracts/");
-        self.retires_api |= kind == "delete" && path.starts_with("api/contracts/");
-        self.ui_tokens |= path.starts_with("ui/tokens/");
-        self.middleware |= path.starts_with("middleware/policies/");
-        self.migration |= path.starts_with("db/migrations/") && path.ends_with(".sql");
-        if kind != "delete" {
-            self.visual_test |= path.starts_with("tests/visual/");
-            self.middleware_test |= path.starts_with("tests/integration/middleware/");
-            self.contract_test |= path.starts_with("tests/contract/");
-            self.api_docs |= path.starts_with("docs/api/") && path.ends_with(".md");
-            self.migration_runbook |=
-                path.starts_with("docs/runbooks/migrations/") && path.ends_with(".md");
-            self.changelog |=
-                path == "CHANGELOG.md" || (path.starts_with("changes/") && path.ends_with(".md"));
-        }
+        PolicyResult::allow()
     }
 }
 
-fn check(change: &Change) -> Option<(u32, &'static str)> {
-    if change.ci && change.product {
-        return Some((
-            7101,
-            "CHANGE-CI-002: Propose workflow changes separately from src/ and services/ changes so reviewers can assess changes to the checks independently.",
-        ));
+#[derive(Clone, Copy)]
+struct FileChange<'a> {
+    path: &'a str,
+    deleted: bool,
+}
+
+fn collect<'a>(payload: &'a KnotPayload<'_>, changes: &mut Vec<FileChange<'a>>) {
+    match payload {
+        KnotPayload::Mutation {
+            kind,
+            semantic_path,
+            ..
+        } => changes.push(FileChange {
+            path: semantic_path,
+            deleted: kind == "delete",
+        }),
+        KnotPayload::Synthesis(proposals) => {
+            for proposal in proposals {
+                collect(&proposal.payload, changes);
+            }
+        }
+        _ => {}
     }
-    if change.contract && !(change.contract_test && change.api_docs) {
-        return Some((
-            7102,
-            "CHANGE-API-001: Include a contract test under tests/contract/ and an API documentation update under docs/api/ in the same knot as the contract change.",
-        ));
+}
+
+struct Selector {
+    paths: &'static [&'static str],
+    suffix: Option<&'static str>,
+    deleted: Option<bool>,
+}
+
+impl Selector {
+    fn matches(&self, file: FileChange<'_>) -> bool {
+        self.deleted.is_none_or(|deleted| file.deleted == deleted)
+            && self.suffix.is_none_or(|suffix| file.path.ends_with(suffix))
+            && self.paths.iter().any(|path| {
+                if path.ends_with('/') {
+                    file.path.starts_with(path)
+                } else {
+                    file.path == *path
+                }
+            })
     }
-    if change.migration && !change.migration_runbook {
-        return Some((
-            7103,
-            "CHANGE-DB-002: Include a migration runbook under docs/runbooks/migrations/ in the same knot. Record rollout order, verification, and rollback or forward recovery.",
-        ));
+
+    fn describe(&self) -> String {
+        let mut description = self.paths.join(" or ");
+        if let Some(suffix) = self.suffix {
+            description.push_str(&format!(" (filename ending in {suffix})"));
+        }
+        description
     }
-    if change.retires_api && !change.changelog {
-        return Some((
-            7104,
-            "CHANGE-RELEASE-001: Include a CHANGELOG.md update or a Markdown fragment under changes/ when removing a public API contract. Describe the affected consumers and upgrade steps.",
-        ));
+}
+
+struct Rule {
+    id: &'static str,
+    code: u32,
+    message: &'static str,
+    trigger: Selector,
+    require: &'static [Selector],
+    forbid: &'static [Selector],
+}
+
+impl Rule {
+    fn missing_required(selector: &Selector, changes: &[FileChange<'_>]) -> bool {
+        !changes
+            .iter()
+            .any(|file| !file.deleted && selector.matches(*file))
     }
-    if change.ui_tokens && !change.visual_test {
-        return Some((
-            7105,
-            "CHANGE-UI-001: Include a visual test or baseline manifest update under tests/visual/ with changes to shared UI tokens.",
-        ));
+
+    fn has_forbidden(selector: &Selector, changes: &[FileChange<'_>]) -> bool {
+        changes.iter().any(|file| selector.matches(*file))
     }
-    if change.middleware && !change.middleware_test {
-        return Some((
-            7106,
-            "CHANGE-MIDDLEWARE-001: Include an integration test under tests/integration/middleware/ with middleware policy changes. Exercise the affected failure or rejection path.",
-        ));
+
+    fn violates(&self, changes: &[FileChange<'_>]) -> bool {
+        self.has_trigger(changes)
+            && (self
+                .require
+                .iter()
+                .any(|selector| Self::missing_required(selector, changes))
+                || self
+                    .forbid
+                    .iter()
+                    .any(|selector| Self::has_forbidden(selector, changes)))
     }
-    None
+
+    fn has_trigger(&self, changes: &[FileChange<'_>]) -> bool {
+        changes.iter().any(|file| self.trigger.matches(*file))
+    }
+
+    fn message(&self, changes: &[FileChange<'_>]) -> String {
+        let mut message = format!("{}: {}", self.id, self.message);
+        for selector in self.require {
+            if Self::missing_required(selector, changes) {
+                message.push_str(&format!(" Missing companion: {}.", selector.describe()));
+            }
+        }
+        for selector in self.forbid {
+            if Self::has_forbidden(selector, changes) {
+                message.push_str(&format!(
+                    " Found conflicting change: {}.",
+                    selector.describe()
+                ));
+            }
+        }
+        message
+    }
 }
 
 #[cfg(test)]
@@ -127,11 +139,18 @@ mod tests {
     use super::*;
 
     fn verdict(files: &[(&str, &str)]) -> Option<u32> {
-        let mut change = Change::default();
-        for (kind, path) in files {
-            change.record(kind, path);
-        }
-        check(&change).map(|(code, _)| code)
+        let rules: &[Rule] = include!(concat!(env!("OUT_DIR"), "/default_rules.rs"));
+        let changes: Vec<_> = files
+            .iter()
+            .map(|(kind, path)| FileChange {
+                path,
+                deleted: *kind == "delete",
+            })
+            .collect();
+        rules
+            .iter()
+            .find(|rule| rule.violates(&changes))
+            .map(|rule| rule.code)
     }
 
     #[test]
@@ -171,5 +190,47 @@ mod tests {
             verdict(&[retired, test, docs, ("create", "changes/account.md")]),
             None
         );
+    }
+
+    #[test]
+    fn exact_files_directory_boundaries_and_suffixes_are_distinct() {
+        let path = Selector {
+            paths: &["design/tokens/", "theme.toml"],
+            suffix: None,
+            deleted: Some(false),
+        };
+        assert!(path.matches(FileChange {
+            path: "design/tokens/colors.json",
+            deleted: false
+        }));
+        assert!(path.matches(FileChange {
+            path: "theme.toml",
+            deleted: false
+        }));
+        assert!(!path.matches(FileChange {
+            path: "design/tokens-old/colors.json",
+            deleted: false
+        }));
+        assert!(!path.matches(FileChange {
+            path: "packages/theme.toml",
+            deleted: false
+        }));
+        assert!(!path.matches(FileChange {
+            path: "theme.toml",
+            deleted: true
+        }));
+        let notes = Selector {
+            paths: &["docs/"],
+            suffix: Some(".md"),
+            deleted: None,
+        };
+        assert!(notes.matches(FileChange {
+            path: "docs/setup.md",
+            deleted: false
+        }));
+        assert!(!notes.matches(FileChange {
+            path: "docs/setup.txt",
+            deleted: false
+        }));
     }
 }

@@ -1,0 +1,47 @@
+# Paths are relative to the project root. A trailing slash selects a directory.
+# Rebuild the WASM component after editing this profile.
+
+[[rules]]
+id = "CHANGE-CI-002"
+code = 7101
+trigger = { paths = [".github/workflows/"] }
+forbid = [{ paths = ["src/", "services/"] }]
+message = "Propose workflow and product source changes separately so reviewers can assess changes to the checks independently."
+
+[[rules]]
+id = "CHANGE-API-001"
+code = 7102
+trigger = { paths = ["api/contracts/"] }
+require = [
+    { paths = ["tests/contract/"] },
+    { paths = ["docs/api/"], suffix = ".md" },
+]
+message = "Include a contract test and an API documentation update in the same knot as the contract change."
+
+[[rules]]
+id = "CHANGE-DB-002"
+code = 7103
+trigger = { paths = ["db/migrations/"], suffix = ".sql" }
+require = [{ paths = ["docs/runbooks/migrations/"], suffix = ".md" }]
+message = "Include a migration runbook with rollout order, verification, and rollback or forward recovery."
+
+[[rules]]
+id = "CHANGE-RELEASE-001"
+code = 7104
+trigger = { paths = ["api/contracts/"], change = "delete" }
+require = [{ paths = ["CHANGELOG.md", "changes/"], suffix = ".md" }]
+message = "Include release notes when removing a public API contract. Describe the affected consumers and upgrade steps."
+
+[[rules]]
+id = "CHANGE-UI-001"
+code = 7105
+trigger = { paths = ["ui/tokens/"] }
+require = [{ paths = ["tests/visual/"] }]
+message = "Include a visual test or baseline manifest update with changes to shared UI tokens."
+
+[[rules]]
+id = "CHANGE-MIDDLEWARE-001"
+code = 7106
+trigger = { paths = ["middleware/policies/"] }
+require = [{ paths = ["tests/integration/middleware/"] }]
+message = "Include an integration test covering the affected middleware failure or rejection path."

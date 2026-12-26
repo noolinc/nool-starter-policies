@@ -1,0 +1,9 @@
+# Paths are relative to the project root. A trailing slash selects a directory.
+# Rebuild the WASM component after editing this profile.
+
+[[rules]]
+id = "CHANGE-CI-002"
+code = 7101
+trigger = { paths = [".github/workflows/"] }
+forbid = [{ paths = ["src/", "services/"] }]
+message = "Propose workflow and product source changes separately so reviewers can assess changes to the checks independently."
