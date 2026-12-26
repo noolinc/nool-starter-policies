@@ -1,0 +1,28 @@
+# Use in repositories where these directories represent separate rollout steps.
+[[rules]]
+id = "ROLLOUT-DB-001"
+code = 7201
+trigger = { paths = ["db/contract/"], suffix = ".sql" }
+forbid = [{ paths = ["db/expand/", "services/"] }]
+message = "Land schema cleanup separately after the compatible schema and service rollout."
+
+[[rules]]
+id = "ROLLOUT-EVENT-001"
+code = 7202
+trigger = { paths = ["events/schemas/"], change = "delete" }
+forbid = [{ paths = ["consumers/", "producers/"] }]
+message = "Deploy consumer and producer changes before retiring the old event schema in a separate knot."
+
+[[rules]]
+id = "ROLLOUT-FLAG-001"
+code = 7203
+trigger = { paths = ["flags/production/"] }
+forbid = [{ paths = ["apps/", "services/"] }]
+message = "Separate production flag changes from implementation changes so the activation can be reverted independently."
+
+[[rules]]
+id = "ROLLOUT-INFRA-001"
+code = 7204
+trigger = { paths = ["infra/production/"] }
+forbid = [{ paths = ["infra/staging/"] }]
+message = "Stage infrastructure changes separately so reviewers can inspect the staging result before production promotion."

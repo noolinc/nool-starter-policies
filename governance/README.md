@@ -2,6 +2,8 @@
 
 These policies use the proposed change set, its history, the entity graph, or signed evidence. They apply across language adapters. Match the examples to your repository's paths before enabling enforcement.
 
+[Explore release and review policies](adoption.md) for signed CI evidence, independent changes to evaluation criteria, and safer rollouts.
+
 ## Start with your team's changes
 
 | Team | First checks to adopt | Example |

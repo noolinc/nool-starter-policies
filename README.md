@@ -4,6 +4,8 @@ Install one YAML rule for your language and see what Nool flags on a change. The
 
 [Quick start](#quick-start) · [Download by language](#download-by-language) · [Policies by team](#policies-by-team) · [WASM bundles](#wasm-bundles)
 
+[Explore release and review policies](governance/adoption.md) for signed CI evidence, independent changes to evaluation criteria, and safer rollouts.
+
 ## Quick start
 
 Run these commands from your project root. The example uses Python. Pick any adapter ID from the [download table](#download-by-language).

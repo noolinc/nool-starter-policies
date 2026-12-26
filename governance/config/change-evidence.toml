@@ -1,0 +1,18 @@
+# Merge selected rows into your existing [attestation.obligations].
+# Configure trusted keys and assertion producers before enabling blocking.
+[attestation]
+enforce = "warn"
+
+[attestation.obligations]
+"ui/tokens/**" = ["visual-regression", "accessibility-audit"]
+"api/contracts/**" = ["consumer-compatibility"]
+"events/schemas/**" = ["event-replay"]
+"middleware/policies/**" = ["failure-injection"]
+"db/contract/**" = ["old-readers-retired", "human-approval"]
+"infra/production/**" = ["production-plan", "human-approval"]
+"flags/production/**" = ["rollback-ready"]
+"prompts/**" = ["held-out-evaluation"]
+"security/exceptions/**" = ["human-approval"]
+"analytics/events/**" = ["privacy-schema-review"]
+"mobile/storage/**" = ["upgrade-from-previous-release"]
+"billing/ledger/**" = ["ledger-reconciliation"]

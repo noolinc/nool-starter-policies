@@ -1,0 +1,28 @@
+# Separate evaluation criteria from the implementation being evaluated.
+[[rules]]
+id = "REVIEW-ACCESS-001"
+code = 7301
+trigger = { paths = [".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS"] }
+forbid = [{ paths = ["src/", "services/", "infra/", ".github/workflows/"] }]
+message = "Review ownership changes separately from changes to the code or workflows they govern."
+
+[[rules]]
+id = "REVIEW-PERF-001"
+code = 7302
+trigger = { paths = ["benchmarks/budgets/"] }
+forbid = [{ paths = ["src/", "services/", "apps/"] }]
+message = "Review performance budget changes independently from the implementation measured against them."
+
+[[rules]]
+id = "REVIEW-AI-001"
+code = 7303
+trigger = { paths = ["evals/holdout/", "evals/scoring/"] }
+forbid = [{ paths = ["prompts/", "agents/", "models/"] }]
+message = "Review evaluation data and scoring separately from model, agent or prompt changes."
+
+[[rules]]
+id = "REVIEW-SECURITY-001"
+code = 7304
+trigger = { paths = ["security/exceptions/", ".semgrepignore", ".gitleaksignore"] }
+forbid = [{ paths = ["src/", "services/", "infra/"] }]
+message = "Review scanner exceptions independently from the changes that would benefit from them."
