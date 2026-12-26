@@ -63,15 +63,15 @@ Expect a warning for running the command through the shell. To verify the fix, c
 
 ## Policies by team
 
-| Team | First outcome |
-| --- | --- |
-| UI and design systems | Pair shared design token changes with a visual test or baseline update. |
-| Backend and data | Include a runbook with a database migration and require signed dry-run evidence before publishing. |
-| Middleware and platform | Pair retry, auth, or rate-limit policy changes with integration tests for the affected behavior. |
-| Full stack and API | Land contract changes with tests and docs. Include release notes when removing a contract. |
-| Any team | Flag test deletions, review workflow edits separately from product changes, and require approval for sensitive paths. |
+| Team | First outcome | Policy or configuration |
+| --- | --- | --- |
+| UI and design systems | Pair shared design token changes with a visual test or baseline update. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-UI-001` |
+| Backend and data | Include a runbook with a database migration and require signed dry-run evidence before publishing. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-DB-002` for the runbook. [Publication evidence TOML](governance/config/publish-evidence.toml) for the signed dry run. |
+| Middleware and platform | Pair retry, auth, or rate-limit policy changes with integration tests for the affected behavior. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-MIDDLEWARE-001` |
+| Full stack and API | Land contract changes with tests and docs. Include release notes when removing a contract. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-API-001` and `CHANGE-RELEASE-001` |
+| Any team | Flag test deletions, review workflow edits separately from product changes, and require approval for sensitive paths. | [Preserve tests YAML](governance/yaml/preserve-tests.yaml), [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-CI-002`, and [Publication evidence TOML](governance/config/publish-evidence.toml), respectively. |
 
-See the [governance setup guide](governance/README.md) for YAML downloads, the change governance WASM bundle, and configuration examples. Its example paths are configurable.
+[Install the shared WASM bundle once](governance/README.md#install-the-change-governance-wasm) to enable all six change checks. The [governance setup guide](governance/README.md#require-evidence-and-review) shows how to merge the TOML recipe into `nool.toml` and configure trusted reviewers and checkers.
 
 ## Download by language
 
