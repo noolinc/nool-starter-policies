@@ -1,10 +1,79 @@
 # Nool starter policies
 
-Install one YAML rule for your language and see what Nool flags on a change. Then add [change governance](governance/README.md) for checks that use the whole proposal, such as requiring an API contract change to include tests and docs in the same knot.
+**Search got slower. The benchmark still passed. What changed?**
 
-[Quick start](#quick-start) · [Download by language](#download-by-language) · [Policies by team](#policies-by-team) · [WASM bundles](#wasm-bundles)
+Someone switched search from cached to live results and raised the latency budget from 100 ms to 250 ms in the same proposal. A 200 ms result now passes. Would you have spotted the budget change during review?
 
-[Explore release and review policies](governance/adoption.md) for signed CI evidence, independent changes to evaluation criteria, and safer rollouts.
+Nool can flag that combination before it lands. Here's what the [review integrity policy](wasm/governance/profiles/review-integrity.toml) reports in the demo below.
+
+```text
+REVIEW-PERF-001: Review performance budget changes independently from the implementation measured against them.
+Found conflicting change: src/ or services/ or apps/.
+```
+
+[Try the demo](#try-the-demo) · [Choose an outcome](#choose-an-outcome) · [Policies by team](#policies-by-team) · [Install YAML](#quick-start) · [Download by language](#download-by-language)
+
+## Try the demo
+
+Use a fresh terminal with Nool and curl installed. This creates a temporary repository with two small configuration files. The policy checks which paths change together. You can try it without a benchmark runner or a Rust toolchain.
+
+**1. Install the prebuilt review integrity policy in the demo repository.**
+
+```sh
+demo=$(mktemp -d) && cd "$demo" || exit 1
+mkdir -p src benchmarks/budgets
+echo 'limit_ms = 100' > benchmarks/budgets/search.toml
+echo 'strategy = "cached"' > src/search.toml
+nool init
+nool admin contract grant --role editor --why "Try review policies in this demo"
+base=https://raw.githubusercontent.com/noolinc/nool-starter-policies/main
+curl -fsSLo "$demo/nool_change_governance.wasm" \
+  "$base/wasm/governance/review-integrity/nool_change_governance.wasm" &&
+nool admin plugin install "$demo/nool_change_governance.wasm" --policy
+```
+
+**2. Try to change search and its budget together.** Expect Nool to reject the proposal with `REVIEW-PERF-001`.
+
+```sh
+echo 'strategy = "live"' > src/search.toml
+echo 'limit_ms = 250' > benchmarks/budgets/search.toml
+nool propose --path src/search.toml --path benchmarks/budgets/search.toml \
+  --intent "Use live search and raise the latency budget" \
+  --why "Return fresher results" --solidify
+```
+
+**3. Propose just the search change.** You should see `Landed knot`. The budget edit stays in the working tree for separate review.
+
+```sh
+nool propose --path src/search.toml --intent "Use live search" \
+  --why "Return fresher results" --solidify
+```
+
+The rule also flags tighter budgets and unrelated source edits in those directories. [Customize the paths](governance/README.md#configure-the-wasm-bundle-with-toml) to match the code each budget measures.
+
+## Choose an outcome
+
+| What could slip through review? | What the policy does | Get the policy |
+| --- | --- | --- |
+| An agent edits a prompt and its evaluation criteria together. | Splits prompt, agent or model edits from changes to scoring or held-out data. | [Review integrity](wasm/governance/profiles/review-integrity.toml) |
+| A scanner exception lands alongside the code it exempts. | Requires a separate proposal for the exception. | [Review integrity](wasm/governance/profiles/review-integrity.toml) |
+| A production feature flag ships with the implementation. | Keeps activation independently reversible. | [Rollout](wasm/governance/profiles/rollout.toml) |
+| A team retires an event schema while changing its consumers. | Separates schema deletion from producer and consumer edits. | [Rollout](wasm/governance/profiles/rollout.toml) |
+| A migration has a green CI run from an earlier revision. | Checks for signed dry-run evidence on the knot being published. | [Publication evidence](governance/config/publish-evidence.toml) |
+
+[Install a prebuilt profile](governance/adoption.md#keep-risky-changes-independently-reviewable) or [combine checks in TOML](governance/README.md#configure-the-wasm-bundle-with-toml). The WASM profiles enforce which files can land together. For deployment order, test results or reviewer approval, [configure trusted evidence](governance/adoption.md#ask-for-evidence-on-the-exact-change) from your CI and reviewers. Evidence recipes start in warning mode.
+
+## Policies by team
+
+| Team | First outcome | Policy or configuration |
+| --- | --- | --- |
+| UI and design systems | Pair shared design token changes with a visual test or baseline update. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-UI-001` |
+| Backend and data | Include a runbook with a database migration and require signed dry-run evidence before publishing. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-DB-002` for the runbook. [Publication evidence TOML](governance/config/publish-evidence.toml) for the signed dry run. |
+| Middleware and platform | Pair retry, auth, or rate-limit policy changes with integration tests for the affected behavior. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-MIDDLEWARE-001` |
+| Full stack and API | Land contract changes with tests and docs. Include release notes when removing a contract. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-API-001` and `CHANGE-RELEASE-001` |
+| Any team | Flag test deletions, review workflow edits separately from product changes, and require approval for sensitive paths. | [Preserve tests YAML](governance/yaml/preserve-tests.yaml), [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-CI-002`, and [Publication evidence TOML](governance/config/publish-evidence.toml), respectively. |
+
+[Install the shared WASM bundle once](governance/README.md#install-the-change-governance-wasm) to enable all six change checks. The [governance setup guide](governance/README.md#require-evidence-and-review) shows how to merge the TOML recipe into `nool.toml` and configure trusted reviewers and checkers.
 
 ## Quick start
 
@@ -62,18 +131,6 @@ nool policy test --fixtures "$fixtures"
 Expect a warning for running the command through the shell. To verify the fix, change the fixture content to `subprocess.run(["tool", arg], check=True)` and the expected verdict to `allow`.
 
 </details>
-
-## Policies by team
-
-| Team | First outcome | Policy or configuration |
-| --- | --- | --- |
-| UI and design systems | Pair shared design token changes with a visual test or baseline update. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-UI-001` |
-| Backend and data | Include a runbook with a database migration and require signed dry-run evidence before publishing. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-DB-002` for the runbook. [Publication evidence TOML](governance/config/publish-evidence.toml) for the signed dry run. |
-| Middleware and platform | Pair retry, auth, or rate-limit policy changes with integration tests for the affected behavior. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-MIDDLEWARE-001` |
-| Full stack and API | Land contract changes with tests and docs. Include release notes when removing a contract. | [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-API-001` and `CHANGE-RELEASE-001` |
-| Any team | Flag test deletions, review workflow edits separately from product changes, and require approval for sensitive paths. | [Preserve tests YAML](governance/yaml/preserve-tests.yaml), [Change governance WASM](wasm/governance/nool_change_governance.wasm) · `CHANGE-CI-002`, and [Publication evidence TOML](governance/config/publish-evidence.toml), respectively. |
-
-[Install the shared WASM bundle once](governance/README.md#install-the-change-governance-wasm) to enable all six change checks. The [governance setup guide](governance/README.md#require-evidence-and-review) shows how to merge the TOML recipe into `nool.toml` and configure trusted reviewers and checkers.
 
 ## Download by language
 
