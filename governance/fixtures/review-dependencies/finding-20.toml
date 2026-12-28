@@ -1,0 +1,5 @@
+path = "src/domain/order.ts"
+content = "import {\n  db,\n} from '@infra/db';\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

@@ -1,0 +1,5 @@
+path = "Cargo.toml"
+content = "[features]\nopenssl = [\"dep:native-tls\"]\n"
+
+[expect]
+CHANGE-DEPS-001 = "allow"

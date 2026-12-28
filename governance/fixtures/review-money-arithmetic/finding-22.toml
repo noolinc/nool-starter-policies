@@ -1,0 +1,5 @@
+path = "src/billing/a.js"
+content = "const due = amountCents * 1.1;\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

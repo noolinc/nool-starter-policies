@@ -1,0 +1,5 @@
+path = "src/payments/a.ts"
+content = "const totalAmount: number = 5.0;\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

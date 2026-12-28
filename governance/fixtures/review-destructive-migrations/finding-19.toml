@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "-- +goose Up\nCREATE TABLE a (id int);\n-- +goose Down\nDROP TABLE a;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

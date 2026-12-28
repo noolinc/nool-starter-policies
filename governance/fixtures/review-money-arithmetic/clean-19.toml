@@ -1,0 +1,5 @@
+path = "src/billing/page.css"
+content = ".price { float: left; }\n"
+
+[expect]
+CHANGE-MONEY-001 = "not-applicable"

@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "DELETE FROM users -- purge\n;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

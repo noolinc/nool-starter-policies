@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.java"
+content = "private double amount;\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

@@ -1,0 +1,5 @@
+path = "Cargo.toml"
+content = "[dependencies]\nopenssl = \"0.10\"\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

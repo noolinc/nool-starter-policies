@@ -1,0 +1,5 @@
+path = "src/billing/a.py"
+content = "SHIPPING_FEE = 4.5\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

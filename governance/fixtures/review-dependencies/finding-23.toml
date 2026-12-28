@@ -1,0 +1,5 @@
+path = "go.mod"
+content = "require (\n\tgithub.com/dgrijalva/jwt-go v3.2.0+incompatible // indirect\n)\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

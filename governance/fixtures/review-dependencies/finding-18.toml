@@ -1,0 +1,5 @@
+path = "src/domain/order.py"
+content = "import os, infra.db\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

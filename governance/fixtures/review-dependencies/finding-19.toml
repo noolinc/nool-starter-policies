@@ -1,0 +1,5 @@
+path = "src/domain/order.rs"
+content = "#[cfg(test)] use crate::infra::db;\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

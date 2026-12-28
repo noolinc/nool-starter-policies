@@ -1,0 +1,5 @@
+path = "src/domain/order.ts"
+content = "const db = await import('../infra/db');\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

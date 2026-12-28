@@ -1,0 +1,54 @@
+# Edit two lists for your project: the banned packages, and the layer rule at the end
+# (here, code under domain/ may not import infra).
+inv_id: CHANGE-DEPS-001
+title: Review banned packages and imports across layers
+scope:
+  type: global
+kind: structural
+severity: medium
+mode: warning
+covers: "The usual forms of: banned packages named in Cargo.toml, package.json, requirements, pyproject.toml and go.mod; imports of infra from domain/ in Rust, Python, JavaScript, TypeScript and Go"
+not_covers: "requirements files inside a requirements/ folder; transitive dependencies and lock files; full paths used without an import; computed module names; packages that are not on the list"
+when:
+  any_of:
+    - semantic_path_matches: '(^|/)(Cargo\.toml|package\.json|requirements[^/]*\.txt|pyproject\.toml|go\.mod)$'
+    - semantic_path_matches: '(^|/)domain/.*\.(rs|py|js|jsx|mjs|cjs|ts|tsx|go)$'
+forbids:
+  # Rust: rustls is the TLS library here. As a key, a table, or a renamed package.
+  - all_of:
+      - semantic_path_matches: '(^|/)Cargo\.toml$'
+      - any_of:
+          - diff_matches: '(?m)^\s*["'']?openssl(-sys)?["'']?\s*(\.|=\s*["''{])'
+          - diff_matches: '(?m)^\s*\[[^\]]*dependencies\.openssl(-sys)?\]'
+          - diff_matches: 'package\s*=\s*["'']openssl(-sys)?["'']'
+  # npm: request is deprecated and gets no fixes. Directly or through an npm: alias.
+  - all_of:
+      - semantic_path_matches: '(^|/)package\.json$'
+      - any_of:
+          - diff_matches: '"request"\s*:\s*"'
+          - diff_matches: '"npm:request(@[^"]*)?"'
+  # Python: pycrypto is unmaintained; use pycryptodome or cryptography.
+  - all_of:
+      - semantic_path_matches: '(^|/)requirements[^/]*\.txt$'
+      - diff_matches: '(?im)^\s*pycrypto\s*($|[\[=<>~!;@#])'
+  - all_of:
+      - semantic_path_matches: '(^|/)pyproject\.toml$'
+      - diff_matches: '(?im)["'']pycrypto\s*["''\[=<>~!;@]|^\s*pycrypto\s*='
+  # Go: dgrijalva/jwt-go is unmaintained; use golang-jwt/jwt. A line in an `exclude (...)` block
+  # reads like a requirement and is reported too; write `exclude <module> <version>` on one line.
+  - all_of:
+      - semantic_path_matches: '(^|/)go\.mod$'
+      - diff_matches: '(?m)(^\s*(require\s+)?|^[^/\n][^\n]*=>\s*)github\.com/dgrijalva/jwt-go(/v\d+)?\s+v\S+\s*(//[^\n]*)?$'
+  # Layers: domain/ does not import infra.
+  - all_of:
+      - semantic_path_matches: '(^|/)domain/.*\.rs$'
+      - diff_matches: '(?m)^\s*(#\[[^\]\n]*\]\s*)*(pub(\([^)]*\))?\s+)?use\s+[^;]*\binfra\b'
+  - all_of:
+      - semantic_path_matches: '(^|/)domain/.*\.py$'
+      - diff_matches: '(?m)^\s*(from\s+([\w.]*\.)?infra\b|from\s+[\w.]+\s+import\s+(\([^)]*|[^\n#]*)\binfra\b|import\s+[^\n#]*\binfra\b)'
+  - all_of:
+      - semantic_path_matches: '(^|/)domain/.*\.(js|jsx|mjs|cjs|ts|tsx)$'
+      - diff_matches: '(?m)^\s*([^\s*/]([^/\n]|/[^/\n])*)?\b(from|import|require\s*\(|import\s*\()\s*["'']([^"'']*/)?[@~#]?infra(/[^"'']*)?["'']'
+  - all_of:
+      - semantic_path_matches: '(^|/)domain/.*\.go$'
+      - diff_matches: '(?m)^\s*import\s*(\(([^\n]*\n([^)\n][^\n]*\n|\n)*)?)?\s*([\w.]+\s+)?"([^"]*/)?infra(/[^"]*)?"'

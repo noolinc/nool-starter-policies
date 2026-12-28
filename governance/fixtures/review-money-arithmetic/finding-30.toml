@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.java"
+content = "var a = new BigDecimal(19.99);\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.kt"
+content = "val amount: Double = x\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

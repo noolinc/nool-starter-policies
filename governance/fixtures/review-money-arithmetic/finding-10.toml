@@ -1,0 +1,5 @@
+path = "src/billing/mod.rs"
+content = "pub struct Fee { amount: f64 }\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.cs"
+content = "var amount = Convert.ToDouble(raw);\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

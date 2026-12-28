@@ -1,0 +1,5 @@
+path = "src/payments/A.java"
+content = "throw new Error(\"double charge, aborting\");\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

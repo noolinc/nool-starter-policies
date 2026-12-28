@@ -1,0 +1,5 @@
+path = "internal/domain/order.go"
+content = "import \"example.com/shop/internal/infra/db\"\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

@@ -1,0 +1,5 @@
+path = "tests/billing/test_fee.py"
+content = "price = 19.99\n"
+
+[expect]
+CHANGE-MONEY-001 = "not-applicable"

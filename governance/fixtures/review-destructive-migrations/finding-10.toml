@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "ALTER TABLE IF EXISTS ONLY \"my users\" DROP COLUMN b;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

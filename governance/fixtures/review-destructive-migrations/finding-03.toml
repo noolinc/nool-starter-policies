@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "BEGIN; DROP SCHEMA app CASCADE; COMMIT;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

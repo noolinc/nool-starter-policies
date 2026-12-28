@@ -1,0 +1,5 @@
+path = "src/pricing.py"
+content = "timeout = 2.5\nversion = \"1.2.3\"\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

@@ -1,0 +1,5 @@
+path = "requirements.txt"
+content = "pycryptodome==3.20\n# pycrypto is banned\n"
+
+[expect]
+CHANGE-DEPS-001 = "allow"

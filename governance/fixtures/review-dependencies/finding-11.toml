@@ -1,0 +1,5 @@
+path = "src/domain/order.rs"
+content = "use crate::infra::db::Pool;\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

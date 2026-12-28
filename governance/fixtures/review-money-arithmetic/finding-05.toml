@@ -1,0 +1,5 @@
+path = "src/pricing.py"
+content = "price_usd = 19.99\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

@@ -1,0 +1,5 @@
+path = "src/payments/a.py"
+content = "x = 1  # prevents a double charge, see retry\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

@@ -1,0 +1,5 @@
+path = "src/billing/a.rs"
+content = "*total += a / b as f64;\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

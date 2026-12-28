@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "DROP -- now\n  TABLE users;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

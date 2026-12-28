@@ -1,0 +1,5 @@
+path = "src/billing/a.py"
+content = "total = subtotal * 1.2\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

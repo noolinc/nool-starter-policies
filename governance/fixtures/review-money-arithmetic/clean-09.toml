@@ -1,0 +1,5 @@
+path = "src/billing/a.ts"
+content = "/**\n * a column of `f64` dollars\n */\nconst fee = 1;\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

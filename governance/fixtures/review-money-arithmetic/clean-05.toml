@@ -1,0 +1,5 @@
+path = "src/billing/mod.rs"
+content = "pub struct Fee { amount_minor: i64 }\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

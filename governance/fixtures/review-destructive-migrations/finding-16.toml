@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "DELETE FROM \"public\".\"users\";\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

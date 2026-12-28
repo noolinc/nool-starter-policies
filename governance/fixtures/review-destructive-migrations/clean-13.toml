@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "CREATE TABLE t (drop_table_count int);\n"
+
+[expect]
+CHANGE-DB-003 = "allow"

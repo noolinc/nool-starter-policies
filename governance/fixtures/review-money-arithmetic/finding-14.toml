@@ -1,0 +1,5 @@
+path = "src/billing/a.rs"
+content = "#[serde(default)] pub amount: f64,\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

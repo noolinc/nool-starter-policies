@@ -1,0 +1,5 @@
+path = "package.json"
+content = "{\"dependencies\": {\"request\": \"^2.88.0\"}}\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

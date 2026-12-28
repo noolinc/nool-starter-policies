@@ -1,0 +1,5 @@
+path = "pyproject.toml"
+content = "[project]\ndependencies = [\"pycrypto>=2.6\"]\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"
