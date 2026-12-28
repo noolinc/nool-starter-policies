@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "ALTER TABLE users\n  ADD COLUMN a int,\n  DROP COLUMN b;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

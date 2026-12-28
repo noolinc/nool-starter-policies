@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.cs"
+content = "var x = double.Parse(s);\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

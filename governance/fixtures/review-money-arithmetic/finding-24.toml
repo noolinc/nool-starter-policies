@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.cs"
+content = "public double Amount { get; set; }\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

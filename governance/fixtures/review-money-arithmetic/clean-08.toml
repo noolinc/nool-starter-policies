@@ -1,0 +1,5 @@
+path = "src/billing/a.rs"
+content = "//! Nothing here touches `f64`.\n/// price = 19.99\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

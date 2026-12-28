@@ -1,0 +1,5 @@
+path = "crates/a/Cargo.toml"
+content = "[dependencies]\nopenssl-sys.workspace = true\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

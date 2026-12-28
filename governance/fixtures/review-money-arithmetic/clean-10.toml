@@ -1,0 +1,5 @@
+path = "src/billing/a.py"
+content = "# price = 19.99, never float(x)\nprice = 1999\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

@@ -1,0 +1,5 @@
+path = "db/migrate/002.sql"
+content = "drop table if exists users;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

@@ -1,0 +1,5 @@
+path = "requirements.txt"
+content = "flask==3.0\npycrypto==2.6.1\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

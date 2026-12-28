@@ -1,0 +1,5 @@
+path = "src/payments/a.go"
+content = "price := 1999\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

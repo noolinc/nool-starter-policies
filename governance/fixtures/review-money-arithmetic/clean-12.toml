@@ -1,0 +1,5 @@
+path = "src/checkout/a.js"
+content = "const coffee = 1.5;\nconst x = 1.2 * coffee;\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

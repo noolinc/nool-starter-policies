@@ -1,0 +1,5 @@
+path = "migrations/001.sql"
+content = "CREATE TABLE users (id bigint primary key);\n"
+
+[expect]
+CHANGE-DB-003 = "allow"

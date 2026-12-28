@@ -1,0 +1,5 @@
+path = "Cargo.toml"
+content = "[target.'cfg(unix)'.dependencies.openssl]\nversion = \"0.10\"\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

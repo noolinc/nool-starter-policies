@@ -1,0 +1,5 @@
+path = "src/billing/a.py"
+content = "tax = total_cents * 1.075\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

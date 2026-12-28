@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "ALTER TABLE users ADD a int, DROP IF EXISTS b CASCADE;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

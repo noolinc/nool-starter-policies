@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.java"
+content = "var x = Double.parseDouble(s);\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

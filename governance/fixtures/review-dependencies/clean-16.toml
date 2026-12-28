@@ -1,0 +1,5 @@
+path = "src/infra/db.rs"
+content = "use crate::infra::pool::Pool;\n"
+
+[expect]
+CHANGE-DEPS-001 = "not-applicable"

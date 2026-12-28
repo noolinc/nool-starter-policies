@@ -1,0 +1,5 @@
+path = "src/geometry/area.rs"
+content = "fn area(r: f64) -> f64 { r }\n"
+
+[expect]
+CHANGE-MONEY-001 = "not-applicable"

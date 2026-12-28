@@ -1,0 +1,5 @@
+path = "services/a/migrations/V3__x.sql"
+content = "SELECT 1;\nDROP DATABASE shop;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

@@ -1,0 +1,39 @@
+# Edit the path to match where your money code lives. Amounts belong in integer minor units
+# (cents) or a decimal type built from a string.
+inv_id: CHANGE-MONEY-001
+title: Review floating point in money code
+scope:
+  type: global
+kind: behavioral
+severity: high
+mode: warning
+covers: "The usual forms of: float types, float parsing, and decimal literals given to or combined with a money-named value, in billing, payment, checkout, pricing, invoice and money code"
+not_covers: "test files; rounding and integer division mistakes; money code elsewhere; JavaScript #private fields; values whose names do not say they are money"
+when:
+  all_of:
+    - semantic_path_matches: '(?i)(^|/)(billing|payments?|checkout|pricing|invoices?|invoicing|money)[/._-]'
+    - semantic_path_matches: '\.(js|jsx|mjs|cjs|ts|tsx|py|rs|go|java|kt|cs)$'
+    - not:
+        semantic_path_is_test: true
+forbids:
+  # Every pattern starts by skipping comments: a line that opens with //, # or *, and anything
+  # after // on a line. A Rust attribute, #[...], is not a comment.
+  # Rust and Go types.
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?\b(f32|f64|float32|float64)\b'
+  # Parsing text to a float, and Python annotations.
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?(\b([pP]arseFloat|parseDouble|float|to(Double|Float)|To(Double|Single))|\b([dD]ouble|[fF]loat)\.(TryParse|Parse|valueOf))\s*\('
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?(:|->)\s*float\b'
+  # Java, C# and Kotlin declarations, outside strings: "double charge" is ordinary wording.
+  - all_of:
+      - semantic_path_matches: '\.(java|kt|cs)$'
+      - diff_matches: '(?m)^\s*([^\s/#*"]([^/"\n]|/[^/"\n])*)?\b(float|double|Float|Double)\??\s+\w+\s*[;=,)({]'
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?:\s*(Float|Double)\b'
+  # A decimal type built from a float literal has already lost the exact value.
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?Decimal\s*\(\s*-?\d+\.\d'
+  # C#'s 19.99m is exact, so a literal ending in m is allowed.
+  # price = 19.99, "price": 19.99, amount: number = 5.0
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?((\b|_)(?i:amount|price|fee|subtotal|total|balance|cost|charge|refund)|[a-z0-9](Amount|Price|Fee|Subtotal|Total|Balance|Cost|Charge|Refund))s?(_?(?i:usd|eur|gbp|cents|pence|minor))?["'']?\s*(:\s*[\w<>.]+\s*)?(:?=|:)\s*-?\d+\.\d+([^\dmM]|$)'
+  # 1.2 * subtotal
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?\b\d+\.\d+\s*[-+*/]\s*[\w.]*?((\b|_)(?i:amount|price|fee|subtotal|total|balance|cost|charge|refund)|[a-z0-9](Amount|Price|Fee|Subtotal|Total|Balance|Cost|Charge|Refund))s?(_?(?i:usd|eur|gbp|cents|pence|minor))?\b'
+  # subtotal * 1.2
+  - diff_matches: '(?m)^\s*(([^\s/#*]|\*[^\s/]|#!?\[)([^/\n]|/[^/\n])*)?((\b|_)(?i:amount|price|fee|subtotal|total|balance|cost|charge|refund)|[a-z0-9](Amount|Price|Fee|Subtotal|Total|Balance|Cost|Charge|Refund))s?(_?(?i:usd|eur|gbp|cents|pence|minor))?\s*[-+*/]=?\s*\d+\.\d+([^\dmM]|$)'

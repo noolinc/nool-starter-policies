@@ -1,0 +1,5 @@
+path = "src/pricing.py"
+content = "def charge(amount: float) -> None: ...\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

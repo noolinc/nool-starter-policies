@@ -1,0 +1,5 @@
+path = "src/billing/a.js"
+content = "// never use a float or a double here\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

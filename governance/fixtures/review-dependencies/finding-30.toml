@@ -1,0 +1,5 @@
+path = "src/domain/order.js"
+content = "const db = require(\"../infra\");\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

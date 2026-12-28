@@ -1,0 +1,5 @@
+path = "src/domain/README.md"
+content = "import infra.db is not allowed here\n"
+
+[expect]
+CHANGE-DEPS-001 = "not-applicable"

@@ -1,0 +1,5 @@
+path = "src/billing/a.kt"
+content = "val amount = raw.toDouble()\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "ALTER TABLE users ADD COLUMN email text;\n"
+
+[expect]
+CHANGE-DB-003 = "allow"

@@ -1,0 +1,5 @@
+path = "go.mod"
+content = "// was github.com/dgrijalva/jwt-go v3\nreplace github.com/dgrijalva/jwt-go => github.com/golang-jwt/jwt v3.2.1\n"
+
+[expect]
+CHANGE-DEPS-001 = "allow"

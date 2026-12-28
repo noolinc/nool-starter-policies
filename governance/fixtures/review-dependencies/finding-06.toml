@@ -1,0 +1,5 @@
+path = "web/package.json"
+content = "{\"dependencies\": {\"http\": \"npm:request@2\"}}\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

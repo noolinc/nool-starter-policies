@@ -1,0 +1,5 @@
+path = "internal/domain/order.go"
+content = "import (\n\t// register drivers (side effects)\n\t_ \"example.com/shop/infra\"\n)\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

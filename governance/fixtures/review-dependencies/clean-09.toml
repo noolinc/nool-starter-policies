@@ -1,0 +1,5 @@
+path = "src/domain/order.py"
+content = "from app import model  # not infra\n"
+
+[expect]
+CHANGE-DEPS-001 = "allow"

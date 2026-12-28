@@ -1,0 +1,5 @@
+path = "requirements-dev.txt"
+content = "PyCrypto\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

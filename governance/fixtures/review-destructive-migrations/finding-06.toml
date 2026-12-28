@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "TRUNCATE orders;\n"
+
+[expect]
+CHANGE-DB-003 = "warn"

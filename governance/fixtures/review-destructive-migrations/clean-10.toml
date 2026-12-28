@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "DELETE FROM users -- one\nWHERE id = 1 RETURNING *;\n"
+
+[expect]
+CHANGE-DB-003 = "allow"

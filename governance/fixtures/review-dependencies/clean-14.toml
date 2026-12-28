@@ -1,0 +1,5 @@
+path = "go.mod"
+content = "exclude github.com/dgrijalva/jwt-go v3.2.0+incompatible\n"
+
+[expect]
+CHANGE-DEPS-001 = "allow"

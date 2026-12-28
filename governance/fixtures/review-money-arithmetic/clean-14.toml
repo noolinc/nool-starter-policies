@@ -1,0 +1,5 @@
+path = "src/invoice/Fee.cs"
+content = "decimal price = 19.99m;\nvar total = price * 1.2M;\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

@@ -1,0 +1,5 @@
+path = "internal/payment/a.go"
+content = "type Fee struct { Amount float64 }\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

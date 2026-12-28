@@ -1,0 +1,5 @@
+path = "src/domain/order.py"
+content = "from .. import model, infra\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

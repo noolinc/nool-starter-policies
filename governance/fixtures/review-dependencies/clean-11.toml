@@ -1,0 +1,5 @@
+path = "internal/domain/order.go"
+content = "var names = []string{\n\t\"infra\",\n\t\"x/infra\",\n}\n"
+
+[expect]
+CHANGE-DEPS-001 = "allow"

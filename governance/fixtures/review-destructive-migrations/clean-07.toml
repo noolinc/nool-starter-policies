@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "ALTER TABLE users DROP CONSTRAINT role_check;\n"
+
+[expect]
+CHANGE-DB-003 = "allow"

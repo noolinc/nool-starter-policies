@@ -1,0 +1,5 @@
+path = "src/payments/a.go"
+content = "price := 19.99\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

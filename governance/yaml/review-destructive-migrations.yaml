@@ -1,0 +1,26 @@
+# Write each migration as a new file. A rule reads a file's whole content, so an old migration
+# that dropped something is reported again if it is edited.
+inv_id: CHANGE-DB-003
+title: Review migrations that destroy tables, columns or rows
+scope:
+  type: global
+kind: behavioral
+severity: high
+mode: warning
+covers: "The usual forms of: DROP TABLE, SCHEMA or DATABASE, TRUNCATE, ALTER TABLE ... DROP of a column and DELETE without WHERE, in .sql files under migrations/ or migrate/"
+not_covers: "a comment inside an ALTER TABLE before the DROP; separate down files (a down half in the same file, as goose and dbmate write, is reported); dropped constraints and indexes; lossy type changes and renames; SQL built in strings; migrations written in Ruby, Python or another language"
+when:
+  all_of:
+    - semantic_path_matches: '(^|/)(migrations?|migrate)/.*\.sql$'
+    - not:
+        semantic_path_matches: '[./_]down\.sql$'
+forbids:
+  # A statement starts a line, or follows `;`, a /* comment */ or BEGIN on a line with no `--`
+  # before it, so a mention in a `--` comment is not one.
+  - diff_matches: '(?im)^(([^-\n]|-[^-\n])*(;|\*/|\bbegin\b))?\s*drop(\s|--[^\n]*\n|/\*[^*]*\*/)+(table|schema|database)\b'
+  - diff_matches: '(?im)^(([^-\n]|-[^-\n])*(;|\*/|\bbegin\b))?\s*truncate\b'
+  # A column drop, straight after the table name or a comma. COLUMN is optional in SQL, so
+  # `DROP email;` counts. DROP CONSTRAINT, DROP NOT NULL and DROP DEFAULT lose no data.
+  - diff_matches: '(?im)^(([^-\n]|-[^-\n])*(;|\*/|\bbegin\b))?\s*alter\s+table\s+(if\s+exists\s+)?(only\s+)?("[^"]*"|`[^`]*`|\[[^\]]*\]|\w+)(\s*\.\s*("[^"]*"|`[^`]*`|\[[^\]]*\]|\w+))*\s+drop\s+(column\b|(if\s+exists\s+)?("[^"]*"|`[^`]*`|\[[^\]]*\]|\w+)\s*(,|;|\z|\bcascade\b|\brestrict\b))'
+  - diff_matches: '(?im)^(([^-\n]|-[^-\n])*(;|\*/|\bbegin\b))?\s*alter\s+table\b[^;]*,\s*drop\s+(column\b|(if\s+exists\s+)?("[^"]*"|`[^`]*`|\[[^\]]*\]|\w+)\s*(,|;|\z|\bcascade\b|\brestrict\b))'
+  - diff_matches: '(?im)^(([^-\n]|-[^-\n])*(;|\*/|\bbegin\b))?\s*delete\s+from\s+(only\s+)?("[^"]*"|`[^`]*`|\[[^\]]*\]|\w+)(\s*\.\s*("[^"]*"|`[^`]*`|\[[^\]]*\]|\w+))*(\s|--[^\n]*\n|/\*[^*]*\*/)*(;|\z|\breturning\b)'

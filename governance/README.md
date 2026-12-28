@@ -20,6 +20,9 @@ These policies use the proposed change set, its history, the entity graph, or si
 | --- | --- | --- |
 | Keep regression coverage visible | [Preserve tests](yaml/preserve-tests.yaml) | A change deletes a file under a test directory or with a conventional test filename. |
 | Keep applied migrations reproducible | [Preserve migrations](yaml/preserve-migrations.yaml) | A change deletes a landed file under `db/migrations/`. Use the WASM runbook rule to review migration edits and additions. |
+| Notice migrations that lose data | [Review destructive migrations](yaml/review-destructive-migrations.yaml) | A `.sql` file under `migrations/` or `migrate/` drops a table, schema, database or column, truncates a table, or deletes rows without `WHERE`. |
+| Keep money exact | [Review money arithmetic](yaml/review-money-arithmetic.yaml) | Billing, payment, checkout, pricing, invoice or money code uses floating point. |
+| Keep banned packages and layers out | [Review dependencies](yaml/review-dependencies.yaml) | A manifest names a banned package, or code under `domain/` imports `infra`. Edit the package list and layer names first. |
 | Make changes to the checks visible | [CI review warning](yaml/review-ci.yaml) | A knot touches a GitHub Actions workflow. Use this as a review cue or install the WASM bundle to enforce separate knots. |
 | Review shared design token changes | [Change governance WASM](../wasm/governance/nool_change_governance.wasm) | A change under `ui/tokens/` includes a visual test or baseline manifest update in the same knot. |
 | Exercise middleware behavior | [Change governance WASM](../wasm/governance/nool_change_governance.wasm) | A change under `middleware/policies/` includes an integration test for the affected behavior in the same knot. |
@@ -44,6 +47,14 @@ nool admin plugin pin
 ```
 
 Use the configured `[aram].policies_path` if it differs from `policies/`. The examples start in warning mode. Inspect changes with `nool policy test --range <knot>` or run `nool check --base origin/main` in CI. A file-content fixture cannot express an actual deletion of a landed file.
+
+The migration, money and dependency rules match text in the whole new content of each changed file. They catch the usual ways of writing a finding, and report one already in a file whenever that file is edited. The `not_covers` line in each lists known gaps. In the Nool 8.1.1 CLI tested here, `nool propose` records a YAML warning without printing it. Use `nool policy test` or `nool check` to see warnings.
+
+To run a rule's [fixtures](fixtures/), copy the rule into `policies/` in a disposable Nool repository and point at a checkout of this pack:
+
+```sh
+nool policy test --fixtures /path/to/nool-starter-policies/governance/fixtures/review-money-arithmetic
+```
 
 ## Install the change governance WASM
 

@@ -1,0 +1,5 @@
+path = "src/domain/order.py"
+content = "from app.infra.db import Session\n"
+
+[expect]
+CHANGE-DEPS-001 = "warn"

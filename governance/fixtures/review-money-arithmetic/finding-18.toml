@@ -1,0 +1,5 @@
+path = "src/payments/a.go"
+content = "amount, _ := strconv.ParseFloat(s, 64)\n"
+
+[expect]
+CHANGE-MONEY-001 = "warn"

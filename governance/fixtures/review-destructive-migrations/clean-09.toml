@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "DELETE FROM ONLY \"public\".\"users\" WHERE id = 1;\n"
+
+[expect]
+CHANGE-DB-003 = "allow"

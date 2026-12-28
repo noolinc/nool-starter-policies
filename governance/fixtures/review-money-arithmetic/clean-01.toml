@@ -1,0 +1,5 @@
+path = "src/billing/fee.js"
+content = "const fee = 1999; // cents\n"
+
+[expect]
+CHANGE-MONEY-001 = "allow"

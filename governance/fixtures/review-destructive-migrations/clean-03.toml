@@ -1,0 +1,5 @@
+path = "migrations/002.sql"
+content = "ALTER TABLE users ALTER COLUMN email DROP NOT NULL;\n"
+
+[expect]
+CHANGE-DB-003 = "allow"

@@ -1,0 +1,5 @@
+path = "package.json"
+content = "{\"dependencies\": {\"request-ip\": \"^3.3.0\"}}\n"
+
+[expect]
+CHANGE-DEPS-001 = "allow"
